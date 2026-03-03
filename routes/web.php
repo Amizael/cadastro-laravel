@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Usuario;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [Usuario::class, 'cadastrar']);
+Route::post('/salvar', [Usuario::class, 'salvar']);
