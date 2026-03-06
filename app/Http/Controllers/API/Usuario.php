@@ -12,7 +12,7 @@ class Usuario extends Controller
         if(UsuarioModel::cadastrar($request)){
             return response("ok", 201);
         }else{
-            return response("erro", 409);
+            return response("erro!", 409);
         }
     }
 }
