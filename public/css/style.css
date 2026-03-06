@@ -1,0 +1,18 @@
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.logo {
+    width: 100%;
+    padding: 10px;
+    background-color: rgb(35, 35, 35);
+    box-sizing: border-box;
+
+}
+
+.logo img {
+    max-width: 300px;
+    height: auto;
+
+}

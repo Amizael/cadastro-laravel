@@ -3,15 +3,28 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Model\Usuario as UsuarioModel;
 
 class Usuario extends Controller
 {
-    public function cadastrar(){
-        echo 10;
+    public function cadastrar(){    
+        return view('usuario.cadastro');
     }
 
     public function salvar(Request $request){
-        dd($request->all());
+        $request->validate([
+            "nome" => "required",
+            "email" => "required|email|unique:usuario,email",
+            "senha" => "required|min:5",
+            ]);
+
+        if(UsuarioModel::cadastrar($request)){
+            return view('usuario.sucesso', [
+                "fulano" => $request->input("nome")
+            ]);
+        }else{
+            echo "Erro ao cadastrar usuário.";    
+        }
 
     }
 

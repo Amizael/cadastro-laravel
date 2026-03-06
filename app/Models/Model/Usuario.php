@@ -4,6 +4,8 @@ namespace App\Models\Model;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 
 
@@ -18,21 +20,22 @@ class Usuario extends Model
             "id",
             "nome",
             "email",
+            "senha",
             "data_cadastro",
         ])
-        ->limit($limite)
-        ->get();
+        ->limit($limite);
+        
+        return $sql->get();
         
     }
 
     public static function cadastrar(Request $request){
-        $sql = self::create([
+        return self::insert([
             "nome"=> $request->input("nome"),
             "email"=> $request->input("email"),
-            "data_cadastro"=> DB::raw('datetime("now")'),
+            "senha"=> Hash::make($request->input("senha")),
+            "data_cadastro"=> new Carbon()
         ]);
-
-        dd($sql, $request->all());
     }
 
 }
